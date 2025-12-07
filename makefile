@@ -1,9 +1,16 @@
 CC=gcc
 CFLAGS= -g -Wall -Wextra
-SDL=$(shell SDL2-config --cflags --libs)
+SDL=`sdl2-config --cflags --libs`
+BUILD_DIR=build
+TARGET = $(BUILD_DIR)/image_viewer
 
-main: image_viewer.c
-	$(CC) $(CFLAGS) image_viewer.c -o image_viewer $(SDL)
+$(BUILD_DIR):
+	mkdir -p $(BUILD_DIR)
+
+main: image_viewer.c | $(BUILD_DIR)
+	$(CC) $(CFLAGS) image_viewer.c -o $(TARGET) $(SDL)
 
 run: image_viewer
 	./image_viewer
+clean: 
+	rm -rf $(BUILD_DIR)
