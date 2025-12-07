@@ -7,10 +7,10 @@ TARGET = $(BUILD_DIR)/image_viewer
 $(BUILD_DIR):
 	mkdir -p $(BUILD_DIR)
 
-main: image_viewer.c | $(BUILD_DIR)
+$(TARGET): image_viewer.c | $(BUILD_DIR)
 	$(CC) $(CFLAGS) image_viewer.c -o $(TARGET) $(SDL)
 
-run: image_viewer
-	./image_viewer
+run: $(TARGET)
+	./$(TARGET) 
 clean: 
 	rm -rf $(BUILD_DIR)

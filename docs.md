@@ -10,6 +10,19 @@
 - rendered pixels  
 
 
+## TO RUN
+- MUST HAVE SDL2 INSTALLED https://wiki.libsdl.org/SDL2/Installation
+- a simple installation snippet from docs 
+```BASH
+git clone https://github.com/libsdl-org/SDL.git -b SDL2
+cd SDL
+mkdir build
+cd build
+../configure
+make
+sudo make install
+```
+
 ## References
 
 - https://www.youtube.com/watch?v=sItRLFjbqvo  
